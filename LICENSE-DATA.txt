@@ -1,0 +1,9 @@
+Os tiles (tiles/) desta pasta vem de https://github.com/rolux/gtadb.org
+(https://map.gtadb.org), "gtadb.org and all contributors", CC BY 4.0.
+
+Os marcadores (markers.json) desta pasta vem de Open GTA 6 Map
+(https://github.com/fbritoferreira/gta6, https://gta6.fbritoferreira.com),
+licenciados sob CC BY 4.0.
+Alteracoes: locations.json e categories.json convertidos para o formato
+markers.json do LeonidasMap (categorias traduzidas e agrupadas, nomes
+padronizados como "Tipo: Item", coordenadas convertidas para o mundo do GTA VI).
