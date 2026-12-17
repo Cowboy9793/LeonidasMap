@@ -2,7 +2,7 @@
 
 🇺🇸 **English** | 🇧🇷 [Português (Brasil)](README.pt-BR.md)
 
-**LeonidasMap** is a PS5 homebrew payload (`.elf`) that runs a local HTTP server directly on your jailbroken PS5 and serves an interactive map for **Grand Theft Auto VI**, connected live to the game.
+**LeonidasMap** is a PS5 homebrew payload (`.elf`) that runs a local HTTP server directly on your jailbroken PS5 and serves an interactive map for **Leonida**, connected live to the game.
 
 Pin any marker from your PS5 browser, phone, or PC on the same local network to create blips in-game, track your live player position, and manage collectibles — all offline on your LAN.
 
@@ -27,7 +27,7 @@ Pin any marker from your PS5 browser, phone, or PC on the same local network to 
 ## Features
 
 - **Live player tracking**: displays your real-time position and heading on the map.
-- **In-game marker pinning**: click/select any location on the map to place a blip in GTA VI.
+- **In-game marker pinning**: click/select any location on the map to place a blip directly on your in-game map.
 - **In-game quick remove (`R1 + D-Pad Up`)**: hold **R1** and press **D-Pad Up** while playing to remove the nearest pinned marker within **10 m** and mark it as collected.
 - **DualSense-ready web UI**: designed to feel close to the in-game map controls inside the PS5 browser, while also working with touch (mobile) and mouse/keyboard (PC).
 - **Bilingual (EN / PT-BR)**: switch language in the UI (`EN | PT`); both the interface and PS5 system notifications update and persist automatically.
@@ -39,7 +39,7 @@ Pin any marker from your PS5 browser, phone, or PC on the same local network to 
 ## Requirements
 
 - Jailbroken PS5 with an ELF loader (e.g., `elfldr` on port `9021`).
-- **Grand Theft Auto VI** — tested on **`PPSA38500` (`01.002.001`)**.
+- Tested on **`PPSA38500` (`01.002.001`)** (Story Mode only).
 - Map data pack (`leonidasmap-data.zip` from [Releases](../../releases)).
 
 ---
@@ -112,7 +112,7 @@ The compiled PS5 payload (`leonidasmap.elf`) is distributed as a closed-source b
 - **100% offline / LAN only**: the payload makes **no outbound internet connections**. It only opens a local HTTP server on port `9793` (configurable).
 - **Open web UI source**: the entire frontend served by the payload (`index.html`, `app.js`, `style.css`, Leaflet) is published in [`web/`](web/) — zero analytics, zero trackers, zero external requests.
 - **Restricted disk access**: only reads/writes inside `/data/leonidasmap/` (`config.json`, `markers.json`, `collected.json`, `lang.txt`, `leonidasmap.log`) and optionally registers the PS5 Media tab shortcut (can be disabled via `"mediaTile": { "enabled": false }` in `config.json`).
-- **Scoped to GTA VI only**: only attaches to `eboot.bin` of `PPSA38500` when the game is running.
+- **Scoped to `PPSA38500` only**: only attaches to `eboot.bin` of `PPSA38500` when the game is running.
 - **Live auditable log**: inspect everything the payload does at any time via `http://<PS5-IP>:9793/api/log`.
 - **Integrity check (SHA-256)**: verify downloads against [`SHA256SUMS.txt`](SHA256SUMS.txt):
   ```bash
@@ -130,5 +130,5 @@ The compiled PS5 payload (`leonidasmap.elf`) is distributed as a closed-source b
 ## Credits & Data Licenses
 
 - **Map tiles (`tiles/`)**: [gtadb.org](https://map.gtadb.org) and contributors — licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **Map markers (`markers.json`)**: [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) — licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (converted to LeonidasMap format).
+- **Map markers (`markers.json`)**: [fbritoferreira](https://github.com/fbritoferreira/gta6) community map data — licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (converted to LeonidasMap format).
 - See [LICENSE-DATA.txt](LICENSE-DATA.txt) and [LICENSE](LICENSE) for full details.

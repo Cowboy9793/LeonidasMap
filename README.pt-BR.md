@@ -2,7 +2,7 @@
 
 🇧🇷 **Português (Brasil)** | 🇺🇸 [English](README.md)
 
-O **LeonidasMap** é um payload homebrew (`.elf`) para PS5 desbloqueado que sobe um servidor HTTP local direto no console e serve um mapa interativo para **Grand Theft Auto VI**, conectado em tempo real ao jogo.
+O **LeonidasMap** é um payload homebrew (`.elf`) para PS5 desbloqueado que sobe um servidor HTTP local direto no console e serve um mapa interativo para **Leonida**, conectado em tempo real ao jogo.
 
 Marque qualquer ponto pelo navegador do PS5, celular ou PC na mesma rede local para criar blips direto no jogo, acompanhar sua posição ao vivo e controlar colecionáveis — tudo offline na sua rede local.
 
@@ -27,7 +27,7 @@ Marque qualquer ponto pelo navegador do PS5, celular ou PC na mesma rede local p
 ## Recursos
 
 - **Posição do jogador em tempo real**: mostra sua localização e direção ao vivo no mapa.
-- **Marcação direto no jogo**: clique/selecione qualquer ponto no mapa para fixar um marcador (blip) dentro do GTA VI.
+- **Marcação direto no jogo**: clique/selecione qualquer ponto no mapa para fixar um marcador (blip) direto no mapa do jogo.
 - **Remoção rápida no jogo (`R1 + Cima`)**: segure **R1** e aperte **Direcional para Cima** durante o jogo para apagar o marcador fixado mais próximo em um raio de **10 m** e marcá-lo como coletado.
 - **Interface adaptada para DualSense**: atalhos pensados para ficar parecidos com o mapa do próprio jogo no navegador do PS5, além de funcionar por toque (celular) e mouse/teclado (PC).
 - **Bilíngue (PT-BR / EN)**: alterne o idioma na interface (`PT | EN`); tanto o mapa quanto as notificações do sistema do PS5 mudam e ficam salvos automaticamente.
@@ -39,7 +39,7 @@ Marque qualquer ponto pelo navegador do PS5, celular ou PC na mesma rede local p
 ## Requisitos
 
 - PS5 desbloqueado com ELF loader (ex.: `elfldr` na porta `9021`).
-- **Grand Theft Auto VI** — testado em **`PPSA38500` (`01.002.001`)**.
+- Testado em **`PPSA38500` (`01.002.001`)** (apenas modo história).
 - Pacote de dados do mapa (`leonidasmap-data.zip` em [Releases](../../releases)).
 
 ---
@@ -112,7 +112,7 @@ O payload compilado para PS5 (`leonidasmap.elf`) é distribuído em formato bin�
 - **100% offline / apenas rede local**: o payload **não faz nenhuma conexão de saída para a internet**. Ele apenas abre um servidor HTTP local na porta `9793` (configurável).
 - **Interface web aberta**: todo o código do frontend servido pelo payload (`index.html`, `app.js`, `style.css`, Leaflet) está publicado em [`web/`](web/) — sem analytics, sem trackers e sem requisições externas.
 - **Acesso a disco restrito**: lê/grava apenas dentro de `/data/leonidasmap/` (`config.json`, `markers.json`, `collected.json`, `lang.txt`, `leonidasmap.log`) e opcionalmente cria o atalho na aba Mídia do PS5 (pode ser desativado com `"mediaTile": { "enabled": false }` no `config.json`).
-- **Restrito ao GTA VI**: só interage com o processo `eboot.bin` do `PPSA38500` quando o jogo está aberto.
+- **Restrito ao `PPSA38500`**: só interage com o processo `eboot.bin` do `PPSA38500` quando o jogo está aberto.
 - **Log auditável em tempo real**: acompanhe tudo o que o payload executa acessando `http://<IP-DO-PS5>:9793/api/log`.
 - **Verificação de integridade (SHA-256)**: confira o arquivo baixado usando [`SHA256SUMS.txt`](SHA256SUMS.txt):
   ```bash
@@ -130,5 +130,5 @@ O payload compilado para PS5 (`leonidasmap.elf`) é distribuído em formato bin�
 ## Créditos e Licenças dos Dados
 
 - **Tiles do mapa (`tiles/`)**: [gtadb.org](https://map.gtadb.org) e colaboradores — sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- **Marcadores (`markers.json`)**: [Open GTA 6 Map](https://github.com/fbritoferreira/gta6) — sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (convertidos para o formato do LeonidasMap).
+- **Marcadores (`markers.json`)**: [fbritoferreira](https://github.com/fbritoferreira/gta6) (dados do mapa comunitário) — sob licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (convertidos para o formato do LeonidasMap).
 - Veja [LICENSE-DATA.txt](LICENSE-DATA.txt) e [LICENSE](LICENSE) para mais detalhes.
