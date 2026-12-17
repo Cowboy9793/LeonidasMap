@@ -15,8 +15,12 @@ Marque qualquer ponto pelo navegador do PS5, celular ou PC na mesma rede local p
 ### Navegador do PS5 e Marcadores no Jogo
 ![LeonidasMap — Navegador do PS5 e Marcadores no Jogo](media/leonidasmap-show.gif)
 
+[Assistir ao vídeo completo (MP4)](media/leonidasmap-show.mp4)
+
 ### Celular (Sincronização em Tempo Real)
 ![LeonidasMap — Celular em Tempo Real](media/leonidasmap-mobile.gif)
+
+[Assistir ao vídeo completo (MP4)](media/leonidasmap-mobile.mp4)
 
 ---
 

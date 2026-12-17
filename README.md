@@ -15,8 +15,12 @@ Pin any marker from your PS5 browser, phone, or PC on the same local network to 
 ### PS5 Browser & In-Game Markers
 ![LeonidasMap — PS5 Browser & In-Game](media/leonidasmap-show.gif)
 
+[Watch full video (MP4)](media/leonidasmap-show.mp4)
+
 ### Mobile Companion (Live Sync)
 ![LeonidasMap — Mobile Companion](media/leonidasmap-mobile.gif)
+
+[Watch full video (MP4)](media/leonidasmap-mobile.mp4)
 
 ---
 
