@@ -10,6 +10,16 @@ Pin any marker from your PS5 browser, phone, or PC on the same local network to 
 
 ---
 
+## Demo
+
+### PS5 Browser & In-Game Markers
+![LeonidasMap — PS5 Browser & In-Game](media/leonidasmap-show.gif)
+
+### Mobile Companion (Live Sync)
+![LeonidasMap — Mobile Companion](media/leonidasmap-mobile.gif)
+
+---
+
 ## Features
 
 - **Live player tracking**: displays your real-time position and heading on the map.
