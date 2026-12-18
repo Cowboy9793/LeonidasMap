@@ -348,9 +348,34 @@
   }
 
   function markerDesc(m) {
-    var d = (m && m.data && m.data.description) || '';
-    if (lang === 'en' && d) d = d.replace(/Área:\s*/g, 'Area: ');
-    return d;
+    if (!m || !m.data) return '';
+    if (lang === 'en') {
+      if (m.data.description_en) return m.data.description_en;
+      return (m.data.description || '').replace(/Área:\s*/g, 'Area: ');
+    }
+    return m.data.description || '';
+  }
+
+  function markerBlipDesc(m) {
+    var d = markerDesc(m);
+    if (!d) return '';
+    var parts = d.split(' · ');
+    var out = '';
+    if (parts.length > 1) {
+      var first = parts[0];
+      var keepFirst = first.indexOf('Área:') === 0 || first.indexOf('Area:') === 0;
+      out = (keepFirst ? parts : parts.slice(1)).join(' · ');
+    } else {
+      if (d.indexOf('Área:') === 0 || d.indexOf('Area:') === 0 || d.length > 32 || /[.!?,;]/.test(d)) {
+        out = d;
+      }
+    }
+    out = out.replace(/[\r\n]+/g, ' ').replace(/^\s+|\s+$/g, '');
+    if (out.length > 180) {
+      var cut = out.lastIndexOf(' ', 177);
+      out = out.slice(0, cut > 120 ? cut : 177) + '...';
+    }
+    return out;
   }
 
   var cfg = DEFAULT_CONFIG;
@@ -871,7 +896,7 @@
     pinBtn.setAttribute('tabindex', '0');
     pinBtn.onclick = function (ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
-      createGameMarker(d.x, d.y, typeof d.z === 'number' ? d.z : null, markerBaseName(m), d.id);
+      createGameMarker(d.x, d.y, typeof d.z === 'number' ? d.z : null, markerBaseName(m), d.id, markerBlipDesc(m));
     };
     box.appendChild(pinBtn);
     var seenBtn = el('button', 'btn popup-btn-sec', isSeen ? t('unmarkSeen') : t('popupMarkSeen'));
@@ -931,7 +956,7 @@
       var m = {
         data: d,
         leaflet: null,
-        norm: normalize((d.name || '') + ' ' + searchExtra + ' ' + (d.description || '')),
+        norm: normalize((d.name || '') + ' ' + searchExtra + ' ' + (d.description || '') + ' ' + (d.description_en || '')),
         nameNorm: normalize((d.name || '') + ' ' + (catObj.shortEn || ''))
       };
       markers.push(m);
@@ -1459,7 +1484,7 @@
     pinBtn.setAttribute('tabindex', '0');
     pinBtn.onclick = function (ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
-      createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id);
+      createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m));
     };
 
     var seenBtn = el('button', 'item-act item-act-seen' + (isSeen ? ' is-seen' : ''), '\u2713');
@@ -1586,6 +1611,8 @@
         name: markerBaseName(m),
         autoRemove: state.autoRemoveNear ? AUTO_REMOVE_DIST : 0
       };
+      var bdesc = markerBlipDesc(m);
+      if (bdesc) payload.desc = bdesc;
       if (typeof m.data.z === 'number' && isFinite(m.data.z)) payload.z = m.data.z;
       request('POST', '/api/marker/create', payload, function (err, res) {
         if (!err && res && res.ok) {
@@ -1710,7 +1737,7 @@
         var mPt = map.latLngToContainerPoint(m.leaflet.getLatLng());
         var dx = cPt.x - mPt.x, dy = cPt.y - mPt.y;
         if (dx * dx + dy * dy <= 900) {
-          createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id);
+          createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m));
           return;
         }
       }
@@ -1820,7 +1847,7 @@
   }
 
   var creatingMarker = false;
-  function createGameMarker(x, y, z, label, markerId) {
+  function createGameMarker(x, y, z, label, markerId, desc) {
     if (creatingMarker) return;
     if (typeof x !== 'number' || typeof y !== 'number' || !isFinite(x) || !isFinite(y)) {
       toast('err', errorText('INVALID_COORDS'));
@@ -1833,6 +1860,7 @@
       name: label || t('defaultMarker'),
       autoRemove: state.autoRemoveNear ? AUTO_REMOVE_DIST : 0
     };
+    if (desc) payload.desc = desc;
     if (typeof z === 'number' && isFinite(z)) payload.z = z;
     request('POST', '/api/marker/create', payload, function (err, res) {
       creatingMarker = false;
@@ -2299,7 +2327,7 @@
       var list = markersByCat[activeCatId] || [];
       if (activeCatIdx >= 0 && activeCatIdx < list.length) {
         var m = list[activeCatIdx];
-        createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id);
+        createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m));
       }
     };
     $('btn-step-seen').onclick = function () {
@@ -2322,7 +2350,7 @@
       var list = markersByCat[activeCatId] || [];
       if (activeCatIdx >= 0 && activeCatIdx < list.length) {
         var m = list[activeCatIdx];
-        createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id);
+        createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m));
       }
     };
     $('mv-seen').onclick = function () {
