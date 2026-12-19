@@ -283,6 +283,7 @@ input[type="search"]::placeholder { color: #6e7d96; }
 .step-actions .btn { flex: 1; }
 
 .batch-bar { margin-bottom: 10px; }
+.batch-bar .btn + .btn { margin-top: 6px; }
 .batch-hint { font-size: 11.5px; color: #8596b2; margin-top: 4px; text-align: center; }
 
 /* Marker items */
@@ -348,6 +349,31 @@ input[type="search"]::placeholder { color: #6e7d96; }
 .opt-check input { width: 17px; height: 17px; margin: 0; accent-color: #ff4f9a; cursor: pointer; }
 .log-link { font-size: 12.5px; color: #6cc9ff; text-decoration: none; padding: 3px 5px; border-radius: 6px; }
 .log-link:hover { text-decoration: underline; }
+.foot-style-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin-top: 8px;
+}
+.foot-style-lbl { font-size: 12px; color: #9aa9c0; font-weight: 600; white-space: nowrap; }
+.seg-switch {
+  display: inline-flex; align-items: center;
+  background: #0d121d; border: 1px solid #273248;
+  border-radius: 999px; padding: 2px; gap: 2px; flex: none;
+}
+.seg-btn {
+  border: 0; background: transparent; color: #8d9eb8;
+  font: inherit; font-size: 11.5px; font-weight: 700;
+  padding: 4px 9px; border-radius: 999px; cursor: pointer;
+  line-height: 1.1; transition: background .15s, color .15s;
+}
+.seg-btn:hover { color: #fff; }
+.seg-btn.active {
+  background: linear-gradient(135deg, #ff4f9a, #e0367c);
+  color: #fff;
+}
+.seg-btn:focus {
+  outline: 3px solid #ffd84d;
+  outline-offset: 2px;
+}
 .foot-tip {
   display: flex; align-items: center; gap: 7px;
   margin-top: 8px; padding: 6px 8px;

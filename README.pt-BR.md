@@ -27,7 +27,8 @@ Marque qualquer ponto pelo navegador do PS5, celular ou PC na mesma rede local p
 ## Recursos
 
 - **Posição do jogador em tempo real**: mostra sua localização e direção ao vivo no mapa.
-- **Marcação direto no jogo**: clique/selecione qualquer ponto no mapa para fixar um marcador (blip) direto no mapa do jogo, com descrição do item no idioma ativo (**PT-BR** / **EN**).
+- **Marcação direto no jogo com cores por categoria**: clique/selecione qualquer ponto no mapa para fixar um marcador (blip) colorido por categoria direto no mapa do jogo, com descrição do item no idioma ativo (**PT-BR** / **EN**).
+- **Item não coletado mais próximo**: localize, dê zoom e fixe rapidamente o item pendente mais perto da sua posição atual na categoria aberta ou nos filtros ativos (botão ou tecla `N`).
 - **Remoção rápida no jogo (`R1 + Baixo`)**: segure **R1** e aperte **Direcional para Baixo** durante o jogo para apagar o marcador fixado mais próximo em um raio de **10 m** e marcá-lo como coletado.
 - **Interface adaptada para DualSense**: atalhos pensados para ficar parecidos com o mapa do próprio jogo no navegador do PS5, além de funcionar por toque (celular) e mouse/teclado (PC).
 - **Bilíngue (PT-BR / EN)**: alterne o idioma na interface (`PT | EN`); tanto o mapa quanto as notificações do sistema do PS5 mudam e ficam salvos automaticamente.
@@ -123,8 +124,6 @@ O payload compilado para PS5 (`leonidasmap.elf`) é distribuído em formato bin�
 
 ## Roadmap (v2)
 
-- **Item não coletado mais próximo**: localizar e fixar rapidamente o colecionável pendente mais perto da sua posição atual na categoria selecionada.
-- **Ícones e cores por categoria no jogo**: diferenciar visualmente os marcadores no mapa do jogo por tipo de categoria.
 - **Marcadores personalizados e notas**: criar e salvar seus próprios pontos no mapa (com título e anotação) direto no console.
 - **Sincronização de progresso e backup**: manter os coletados sincronizados entre o navegador do PS5, celular e PC, com opção de exportar/importar backup.
 - **Maior resiliência a futuras atualizações do jogo**: adaptação automática aprimorada para futuros patches com menos necessidade de reconfiguração.

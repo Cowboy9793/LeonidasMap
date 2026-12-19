@@ -27,7 +27,8 @@ Pin any marker from your PS5 browser, phone, or PC on the same local network to 
 ## Features
 
 - **Live player tracking**: displays your real-time position and heading on the map.
-- **In-game marker pinning**: click/select any location on the map to place a blip directly on your in-game map, including localized item descriptions (**EN** / **PT-BR**).
+- **In-game marker pinning with category colors**: click/select any location on the map to place a color-coded blip directly on your in-game map by category, including localized item descriptions (**EN** / **PT-BR**).
+- **Nearest uncollected finder**: quickly locate, zoom to, and pin the closest uncollected item in the active category or current filter based on your live position (button or `N` key).
 - **In-game quick remove (`R1 + D-Pad Down`)**: hold **R1** and press **D-Pad Down** while playing to remove the nearest pinned marker within **10 m** and mark it as collected.
 - **DualSense-ready web UI**: designed to feel close to the in-game map controls inside the PS5 browser, while also working with touch (mobile) and mouse/keyboard (PC).
 - **Bilingual (EN / PT-BR)**: switch language in the UI (`EN | PT`); both the interface and PS5 system notifications update and persist automatically.
@@ -123,8 +124,6 @@ The compiled PS5 payload (`leonidasmap.elf`) is distributed as a closed-source b
 
 ## Roadmap (v2)
 
-- **Nearest uncollected finder**: quickly locate and pin the closest uncollected item in the active category based on your live position.
-- **Category-specific in-game icons & colors**: distinct map icons and colors per category to make multiple pinned markers easier to tell apart in-game.
 - **Custom user pins & notes**: create and save your own custom markers with titles and notes directly on the console.
 - **Cross-device progress sync & backup**: seamless progress sync across the PS5 browser, phone, and PC, plus export/import backup.
 - **Broader game-update resilience**: improved automatic adaptation to future game patches with minimal reconfiguration.

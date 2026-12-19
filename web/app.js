@@ -52,6 +52,9 @@
       onMeBtn: '\u25CE Em mim',
       autoRemove7m: 'Auto-remover 7m',
       hideSeen: 'Ocultar vistos',
+      pinStyleLabel: 'Marcadores no jogo',
+      pinStyleIconsColors: 'Ícones + cores',
+      pinStyleDefault: 'Padrão',
       zoomInTitle: 'Aproximar (R2 / +)',
       zoomOutTitle: 'Afastar (L2 / -)',
       centerMeTitle: 'Centralizar em mim (L3 / Triângulo / M)',
@@ -128,8 +131,15 @@
       errMarkers: 'Não foi possível carregar markers.json.',
       errCalib: 'Calibração inválida no config.json (precisa de 3 pontos não alinhados).',
       errPrefix: 'Erro: ',
+      nearestFilterBtn: '🎯 Mais próximo não coletado',
+      nearestCatBtn: '🎯 Mais próximo não coletado',
+      nearestMapTitle: 'Mais próximo não coletado (N)',
+      hudNearest: 'Mais próximo',
+      nearestNone: 'Nenhum ponto não coletado disponível.',
+      nearestFound: 'Mais próximo ({dist}): {name}',
       GAME_NOT_RUNNING: 'O GTA 6 não está aberto. Abra o jogo no modo história e tente de novo.',
       BRIDGE_NOT_READY: 'A ponte com o jogo ainda não está pronta (carregando ou versão do jogo não suportada).',
+      BRIDGE_BUSY: 'Ponte ocupada no momento. Tente novamente em um instante.',
       INVALID_COORDS: 'Coordenadas inválidas para o marcador.',
       NOT_SUPPORTED: 'Essa função ainda não é suportada nesta versão do jogo.',
       GAME_IO_ERROR: 'Falha ao acessar a memória do jogo. Tente de novo.',
@@ -157,6 +167,9 @@
       onMeBtn: '\u25CE On me',
       autoRemove7m: 'Auto-remove 7m',
       hideSeen: 'Hide seen',
+      pinStyleLabel: 'In-game pins',
+      pinStyleIconsColors: 'Icons + colors',
+      pinStyleDefault: 'Default',
       zoomInTitle: 'Zoom in (R2 / +)',
       zoomOutTitle: 'Zoom out (L2 / -)',
       centerMeTitle: 'Center on me (L3 / Triangle / M)',
@@ -233,8 +246,15 @@
       errMarkers: 'Could not load markers.json.',
       errCalib: 'Invalid calibration in config.json (needs 3 non-collinear points).',
       errPrefix: 'Error: ',
+      nearestFilterBtn: '🎯 Nearest uncollected',
+      nearestCatBtn: '🎯 Nearest uncollected',
+      nearestMapTitle: 'Nearest uncollected (N)',
+      hudNearest: 'Nearest',
+      nearestNone: 'No uncollected points available.',
+      nearestFound: 'Nearest ({dist}): {name}',
       GAME_NOT_RUNNING: 'GTA 6 is not running. Open the game in story mode and try again.',
       BRIDGE_NOT_READY: 'Game bridge is not ready yet (loading or unsupported game version).',
+      BRIDGE_BUSY: 'Game bridge is busy right now. Please try again in a moment.',
       INVALID_COORDS: 'Invalid coordinates for marker.',
       NOT_SUPPORTED: 'This feature is not supported in this game version yet.',
       GAME_IO_ERROR: 'Failed to access game memory. Please try again.',
@@ -402,7 +422,7 @@
   var batchMode = null;       // 'cat' or 'filter'
   var MAX_GAME_MARKERS = 64;
 
-  var state = { gameRunning: false, bridgeReady: false, caps: {}, player: null, autoRemoveNear: false, hideCollected: false };
+  var state = { gameRunning: false, bridgeReady: false, caps: {}, player: null, autoRemoveNear: false, hideCollected: false, pinStyle: 'styled' };
   var playerMarker = null;
   var gameMarkers = {};       // blip id -> { data, leaflet }
   var playerBusy = false;
@@ -470,6 +490,7 @@
         hideCollected: state.hideCollected,
         autoRemoveNear: state.autoRemoveNear,
         autoRemoveV2: true,
+        pinStyle: state.pinStyle,
         lang: lang
       }));
     } catch (e) { /* private mode / disabled storage: ignore */ }
@@ -896,7 +917,7 @@
     pinBtn.setAttribute('tabindex', '0');
     pinBtn.onclick = function (ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
-      createGameMarker(d.x, d.y, typeof d.z === 'number' ? d.z : null, markerBaseName(m), d.id, markerBlipDesc(m));
+      createGameMarker(d.x, d.y, typeof d.z === 'number' ? d.z : null, markerBaseName(m), d.id, markerBlipDesc(m), d.category);
     };
     box.appendChild(pinBtn);
     var seenBtn = el('button', 'btn popup-btn-sec', isSeen ? t('unmarkSeen') : t('popupMarkSeen'));
@@ -1484,7 +1505,7 @@
     pinBtn.setAttribute('tabindex', '0');
     pinBtn.onclick = function (ev) {
       if (ev && ev.stopPropagation) ev.stopPropagation();
-      createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m));
+      createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m), m.data.category);
     };
 
     var seenBtn = el('button', 'item-act item-act-seen' + (isSeen ? ' is-seen' : ''), '\u2713');
@@ -1609,10 +1630,12 @@
         x: m.data.x,
         y: m.data.y,
         name: markerBaseName(m),
-        autoRemove: state.autoRemoveNear ? AUTO_REMOVE_DIST : 0
+        autoRemove: state.autoRemoveNear ? AUTO_REMOVE_DIST : 0,
+        plain: state.pinStyle === 'default'
       };
       var bdesc = markerBlipDesc(m);
       if (bdesc) payload.desc = bdesc;
+      if (m.data.category) payload.category = m.data.category;
       if (typeof m.data.z === 'number' && isFinite(m.data.z)) payload.z = m.data.z;
       request('POST', '/api/marker/create', payload, function (err, res) {
         if (!err && res && res.ok) {
@@ -1737,7 +1760,7 @@
         var mPt = map.latLngToContainerPoint(m.leaflet.getLatLng());
         var dx = cPt.x - mPt.x, dy = cPt.y - mPt.y;
         if (dx * dx + dy * dy <= 900) {
-          createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m));
+          createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m), m.data.category);
           return;
         }
       }
@@ -1758,8 +1781,10 @@
 
   function gameMarkerPopup(gm) {
     var box = el('div', 'popup');
+    var cat = gm.category && catById[gm.category];
+    var sub = gm.autoRemove > 0 ? t('popupAutoRemove', { n: Math.round(gm.autoRemove) }) : t('popupFixed');
     box.appendChild(el('div', 'popup-title', gm.name || t('defaultMarker')));
-    box.appendChild(el('div', 'popup-cat', gm.autoRemove > 0 ? t('popupAutoRemove', { n: Math.round(gm.autoRemove) }) : t('popupFixed')));
+    box.appendChild(el('div', 'popup-cat', cat ? (catName(cat) + ' · ' + sub) : sub));
     box.appendChild(el('div', 'popup-xy', 'X ' + fmt(gm.x) + '   Y ' + fmt(gm.y)));
     var rm = el('button', 'btn popup-btn-sec popup-btn-danger', t('popupRemove'));
     rm.type = 'button';
@@ -1801,10 +1826,11 @@
       seen[key] = true;
       if (!gameMarkers[key]) {
         var ll = worldToMap(gm.x, gm.y);
+        var pinColor = (gm.category && catById[gm.category] && catById[gm.category].color) || '#f09b24';
         var lm = L.marker(ll, {
           icon: L.divIcon({
             className: 'pin-icon',
-            html: '<svg viewBox="0 0 42 42" width="42" height="42"><path d="M21 40 C21 40 7 24 7 15 A14 14 0 0 1 35 15 C35 24 21 40 21 40 Z" fill="#f09b24" stroke="#fff" stroke-width="3"/><circle cx="21" cy="15" r="5" fill="#fff"/></svg>',
+            html: '<svg viewBox="0 0 42 42" width="42" height="42"><path d="M21 40 C21 40 7 24 7 15 A14 14 0 0 1 35 15 C35 24 21 40 21 40 Z" fill="' + escapeAttr(pinColor) + '" stroke="#fff" stroke-width="3"/><circle cx="21" cy="15" r="5" fill="#fff"/></svg>',
             iconSize: [42, 42],
             iconAnchor: [21, 40],
             popupAnchor: [0, -34]
@@ -1847,7 +1873,7 @@
   }
 
   var creatingMarker = false;
-  function createGameMarker(x, y, z, label, markerId, desc) {
+  function createGameMarker(x, y, z, label, markerId, desc, category, customToast) {
     if (creatingMarker) return;
     if (typeof x !== 'number' || typeof y !== 'number' || !isFinite(x) || !isFinite(y)) {
       toast('err', errorText('INVALID_COORDS'));
@@ -1858,16 +1884,18 @@
       x: x,
       y: y,
       name: label || t('defaultMarker'),
-      autoRemove: state.autoRemoveNear ? AUTO_REMOVE_DIST : 0
+      autoRemove: state.autoRemoveNear ? AUTO_REMOVE_DIST : 0,
+      plain: state.pinStyle === 'default'
     };
     if (desc) payload.desc = desc;
+    if (category) payload.category = category;
     if (typeof z === 'number' && isFinite(z)) payload.z = z;
     request('POST', '/api/marker/create', payload, function (err, res) {
       creatingMarker = false;
       if (err) { toast('err', errorText(err)); return; }
       if (!res || !res.ok) { toast('err', errorText(res && res.error)); return; }
       if (res.blip && markerId) blipToMarkerId[String(res.blip)] = markerId;
-      toast('ok', t('toastPinned', { name: payload.name }));
+      toast('ok', customToast || t('toastPinned', { name: payload.name }));
       pollGameMarkers();
     });
   }
@@ -2030,6 +2058,66 @@
     map.setView(worldToMap(state.player.x, state.player.y), Math.max(map.getZoom(), maxZoom - 1));
   }
 
+  function fmtDist(meters) {
+    if (meters >= 1000) return (meters / 1000).toFixed(1) + ' km';
+    return Math.round(meters) + ' m';
+  }
+
+  function findNearestUncollected(inActiveCat) {
+    if (!state.player) return null;
+    var px = state.player.x, py = state.player.y;
+    var best = null, bestIdx = -1, bestD2 = Infinity;
+    var i, m, dx, dy, d2;
+    if (inActiveCat && activeCatId && markersByCat[activeCatId]) {
+      var list = markersByCat[activeCatId];
+      for (i = 0; i < list.length; i++) {
+        m = list[i];
+        if (collected[m.data.id]) continue;
+        dx = m.data.x - px; dy = m.data.y - py; d2 = dx * dx + dy * dy;
+        if (d2 < bestD2) { bestD2 = d2; best = m; bestIdx = i; }
+      }
+    } else {
+      var pool = getFilteredPendingMarkers();
+      if (!pool.length) {
+        for (i = 0; i < markers.length; i++) {
+          if (!collected[markers[i].data.id]) pool.push(markers[i]);
+        }
+      }
+      for (i = 0; i < pool.length; i++) {
+        m = pool[i];
+        dx = m.data.x - px; dy = m.data.y - py; d2 = dx * dx + dy * dy;
+        if (d2 < bestD2) { bestD2 = d2; best = m; }
+      }
+    }
+    if (!best) return null;
+    return { marker: best, idx: bestIdx, dist: Math.sqrt(bestD2) };
+  }
+
+  function goNearestUncollected(inActiveCat) {
+    if (!state.player) {
+      toast('info', state.gameRunning ? t('playerUnavailable') : errorText('GAME_NOT_RUNNING'));
+      return;
+    }
+    var res = findNearestUncollected(inActiveCat);
+    if (!res) {
+      toast('info', t('nearestNone'));
+      return;
+    }
+    var m = res.marker;
+    var d = m.data;
+    var msg = t('nearestFound', { dist: fmtDist(res.dist), name: markerBaseName(m) });
+    if (inActiveCat && activeCatId && res.idx >= 0) {
+      selectCategoryItem(res.idx, true, !isDrawer());
+    } else {
+      focusMarker(m, false);
+    }
+    if (state.gameRunning && state.bridgeReady) {
+      createGameMarker(d.x, d.y, typeof d.z === 'number' ? d.z : null, markerBaseName(m), d.id, markerBlipDesc(m), d.category, msg);
+    } else {
+      toast('ok', msg);
+    }
+  }
+
   // ------------------------------------------------------------ input
   function isTyping(t) {
     if (!t || !t.tagName) return false;
@@ -2089,6 +2177,9 @@
     }
     if (key === 'm' || key === 'M' || code === 77) {
       centerOnMe(); e.preventDefault(); return;
+    }
+    if (key === 'n' || key === 'N' || code === 78) {
+      goNearestUncollected(!!activeCatId); e.preventDefault(); return;
     }
     if (key === 'f' || key === 'F' || code === 70) {
       togglePanel(); e.preventDefault(); return;
@@ -2294,6 +2385,13 @@
     if (persist) saveStore();
   }
 
+  function setPinStyle(style, persist) {
+    state.pinStyle = (style === 'default') ? 'default' : 'styled';
+    if ($('style-styled')) $('style-styled').className = 'seg-btn' + (state.pinStyle === 'styled' ? ' active' : '');
+    if ($('style-default')) $('style-default').className = 'seg-btn' + (state.pinStyle === 'default' ? ' active' : '');
+    if (persist) saveStore();
+  }
+
   function bindUi() {
     $('btn-menu').onclick = togglePanel;
     if ($('lang-pt')) $('lang-pt').onclick = function () { setLanguage('pt', true); };
@@ -2301,6 +2399,7 @@
     $('backdrop').onclick = function () { openPanel(false); };
     $('btn-all').onclick = function () { setAll(true); };
     $('btn-none').onclick = function () { setAll(false); };
+    if ($('btn-nearest-filter')) $('btn-nearest-filter').onclick = function () { goNearestUncollected(false); };
     $('btn-pin-filtered').onclick = pinFilteredBatch;
     $('btn-me').onclick = centerOnMe;
     $('btn-clear-markers').onclick = clearAllGameMarkers;
@@ -2314,6 +2413,8 @@
       applyFilters();
       if (activeCatId) renderCategoryItems();
     };
+    if ($('style-styled')) $('style-styled').onclick = function () { setPinStyle('styled', true); };
+    if ($('style-default')) $('style-default').onclick = function () { setPinStyle('default', true); };
 
     // Category explorer controls
     $('btn-cat-back').onclick = closeCategoryExplorer;
@@ -2327,7 +2428,7 @@
       var list = markersByCat[activeCatId] || [];
       if (activeCatIdx >= 0 && activeCatIdx < list.length) {
         var m = list[activeCatIdx];
-        createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m));
+        createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m), m.data.category);
       }
     };
     $('btn-step-seen').onclick = function () {
@@ -2337,6 +2438,7 @@
         setMarkerCollected(m, !collected[m.data.id], false);
       }
     };
+    if ($('btn-nearest-cat')) $('btn-nearest-cat').onclick = function () { goNearestUncollected(true); };
     $('btn-pin-all-cat').onclick = pinCategoryBatch;
     $('btn-cat-more').onclick = function () {
       activeCatLimit += 80;
@@ -2350,7 +2452,7 @@
       var list = markersByCat[activeCatId] || [];
       if (activeCatIdx >= 0 && activeCatIdx < list.length) {
         var m = list[activeCatIdx];
-        createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m));
+        createGameMarker(m.data.x, m.data.y, typeof m.data.z === 'number' ? m.data.z : null, markerBaseName(m), m.data.id, markerBlipDesc(m), m.data.category);
       }
     };
     $('mv-seen').onclick = function () {
@@ -2366,6 +2468,7 @@
     $('hud-menu').onclick = togglePanel;
     $('hud-pin').onclick = pinCurrentOrCenter;
     $('hud-me').onclick = centerOnMe;
+    if ($('hud-nearest')) $('hud-nearest').onclick = function () { goNearestUncollected(!!activeCatId); };
     if ($('hud-back')) $('hud-back').onclick = handleBackAction;
 
     // Search
@@ -2400,6 +2503,7 @@
           if (a === 'zoom-in') map.zoomIn();
           else if (a === 'zoom-out') map.zoomOut();
           else if (a === 'me') centerOnMe();
+          else if (a === 'nearest') goNearestUncollected(!!activeCatId);
         };
       })(act);
     }
@@ -2432,9 +2536,12 @@
     if (store.autoRemoveV2 && typeof store.autoRemoveNear === 'boolean') state.autoRemoveNear = store.autoRemoveNear;
     else state.autoRemoveNear = false;
     if (typeof store.hideCollected === 'boolean') state.hideCollected = store.hideCollected;
+    if (store.pinStyle === 'default' || store.pinStyle === 'styled') state.pinStyle = store.pinStyle;
+    else state.pinStyle = 'styled';
     if ($('chk-auto-remove')) $('chk-auto-remove').checked = state.autoRemoveNear;
     if ($('chk-hide-collected')) $('chk-hide-collected').checked = state.hideCollected;
     bindUi();
+    setPinStyle(state.pinStyle, false);
     setLanguage(lang, false);
     request('GET', '/data/config.json', null, function (err, c) {
       if (!err && c && typeof c === 'object') {

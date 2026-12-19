@@ -52,6 +52,7 @@
           <button id="btn-none" class="btn btn-sm" type="button" tabindex="0" data-i18n="clearMap">Limpar mapa</button>
         </div>
         <div class="batch-bar">
+          <button id="btn-nearest-filter" class="btn btn-sm btn-wide btn-primary" type="button" tabindex="0" data-i18n="nearestFilterBtn">&#127919; Mais próximo não coletado</button>
           <button id="btn-pin-filtered" class="btn btn-sm btn-wide btn-accent-outline" type="button" tabindex="0">Fixar filtro no jogo</button>
           <div id="filter-batch-hint" class="batch-hint"></div>
         </div>
@@ -101,6 +102,7 @@
 
         <!-- Batch action -->
         <div class="batch-bar">
+          <button id="btn-nearest-cat" class="btn btn-sm btn-wide btn-primary" type="button" tabindex="0" data-i18n="nearestCatBtn">&#127919; Mais próximo não coletado</button>
           <button id="btn-pin-all-cat" class="btn btn-sm btn-wide btn-accent-outline" type="button" tabindex="0">Fixar todos no jogo</button>
           <div id="batch-hint" class="batch-hint"></div>
         </div>
@@ -127,6 +129,13 @@
         </label>
         <a class="log-link" href="/api/log" target="_blank" tabindex="0">Log</a>
       </div>
+      <div class="foot-style-row">
+        <span class="foot-style-lbl" data-i18n="pinStyleLabel">Marcadores no jogo</span>
+        <div id="pin-style-switch" class="seg-switch" role="group" aria-label="Estilo dos marcadores no jogo">
+          <button id="style-styled" class="seg-btn active" type="button" tabindex="0" data-i18n="pinStyleIconsColors">Ícones + cores</button>
+          <button id="style-default" class="seg-btn" type="button" tabindex="0" data-i18n="pinStyleDefault">Padrão</button>
+        </div>
+      </div>
       <div id="shortcut-tip" class="foot-tip">
         <span class="hud-key hud-combo hud-key-sm">R1 + &#8595;</span>
         <span data-i18n="shortcutTip">No jogo: apaga marcador próximo (10m)</span>
@@ -148,6 +157,7 @@
       <button class="tool-btn" data-act="zoom-in" type="button" tabindex="0" data-i18n-title="zoomInTitle" title="Aproximar (R2 / +)">+</button>
       <button class="tool-btn" data-act="zoom-out" type="button" tabindex="0" data-i18n-title="zoomOutTitle" title="Afastar (L2 / -)">&#8722;</button>
       <button class="tool-btn" data-act="me" type="button" tabindex="0" data-i18n-title="centerMeTitle" title="Centralizar em mim (L3 / Triângulo / M)">&#9678;</button>
+      <button id="btn-nearest-map" class="tool-btn" data-act="nearest" type="button" tabindex="0" data-i18n-title="nearestMapTitle" title="Mais próximo não coletado (N)">&#127919;</button>
       <button id="btn-pin-center" class="tool-btn tool-btn-accent" type="button" tabindex="0" data-i18n-title="pinCenterTitle" title="Fixar marcador na mira (X / Enter)">&#128204;</button>
     </div>
 
@@ -161,6 +171,7 @@
       <span class="hud-item"><span class="hud-key">L</span><span class="hud-lbl" data-i18n="hudMove">Mover</span></span>
       <span class="hud-item"><span class="hud-key">L2 / R2</span><span class="hud-lbl" data-i18n="hudZoom">Zoom</span></span>
       <button class="hud-item" id="hud-me" type="button" tabindex="-1"><span class="hud-key">L3</span><span class="hud-lbl"><span data-i18n="hudMe">Em mim</span> <small>(M)</small></span></button>
+      <button class="hud-item" id="hud-nearest" type="button" tabindex="-1"><span class="hud-key">N</span><span class="hud-lbl" data-i18n="hudNearest">Mais próximo</span></button>
       <button class="hud-item" id="hud-menu" type="button" tabindex="-1"><span class="hud-key hud-sq">&#9633;</span><span class="hud-lbl"><span data-i18n="hudLegend">Legenda</span> <small>(F)</small></span></button>
       <button class="hud-item" id="hud-pin" type="button" tabindex="-1"><span class="hud-key hud-x">&#10005;</span><span class="hud-lbl"><span data-i18n="hudPin">Fixar</span> <small>(Enter)</small></span></button>
       <button class="hud-item" id="hud-back" type="button" tabindex="-1"><span class="hud-key hud-o">&#9675;</span><span class="hud-lbl" data-i18n="hudBack">Voltar</span></button>
