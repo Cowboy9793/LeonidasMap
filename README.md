@@ -22,12 +22,15 @@ Pin any marker from your PS5 browser, phone, or PC on the same local network to 
 
 [Watch full video (MP4)](media/leonidasmap-mobile.mp4)
 
+### New Icons Added
+![LeonidasMap — New Icons Added](media/leonidasmap-icons.jpg)
+
 ---
 
 ## Features
 
 - **Live player tracking**: displays your real-time position and heading on the map.
-- **In-game marker pinning with category colors**: click/select any location on the map to place a color-coded blip directly on your in-game map by category, including localized item descriptions (**EN** / **PT-BR**).
+- **In-game marker pinning with category icons & colors**: click/select any location on the map to place a blip with a matching icon and color directly on your in-game map by category, including localized item descriptions (**EN** / **PT-BR**), plus an optional **Icons + colors | Default** switch in the sidebar footer.
 - **Nearest uncollected finder**: quickly locate, zoom to, and pin the closest uncollected item in the active category or current filter based on your live position (button or `N` key).
 - **In-game quick remove (`R1 + D-Pad Down`)**: hold **R1** and press **D-Pad Down** while playing to remove the nearest pinned marker within **10 m** and mark it as collected.
 - **DualSense-ready web UI**: designed to feel close to the in-game map controls inside the PS5 browser, while also working with touch (mobile) and mouse/keyboard (PC).

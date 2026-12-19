@@ -22,12 +22,15 @@ Marque qualquer ponto pelo navegador do PS5, celular ou PC na mesma rede local p
 
 [Assistir ao vídeo completo (MP4)](media/leonidasmap-mobile.mp4)
 
+### Novos Ícones Adicionados
+![LeonidasMap — Novos Ícones Adicionados](media/leonidasmap-icons.jpg)
+
 ---
 
 ## Recursos
 
 - **Posição do jogador em tempo real**: mostra sua localização e direção ao vivo no mapa.
-- **Marcação direto no jogo com cores por categoria**: clique/selecione qualquer ponto no mapa para fixar um marcador (blip) colorido por categoria direto no mapa do jogo, com descrição do item no idioma ativo (**PT-BR** / **EN**).
+- **Marcação direto no jogo com ícones e cores por categoria**: clique/selecione qualquer ponto no mapa para fixar um marcador (blip) com ícone e cor próprios de cada categoria direto no mapa do jogo, com descrição do item no idioma ativo (**PT-BR** / **EN**) e switch opcional **Ícones + cores | Padrão** no rodapé do painel.
 - **Item não coletado mais próximo**: localize, dê zoom e fixe rapidamente o item pendente mais perto da sua posição atual na categoria aberta ou nos filtros ativos (botão ou tecla `N`).
 - **Remoção rápida no jogo (`R1 + Baixo`)**: segure **R1** e aperte **Direcional para Baixo** durante o jogo para apagar o marcador fixado mais próximo em um raio de **10 m** e marcá-lo como coletado.
 - **Interface adaptada para DualSense**: atalhos pensados para ficar parecidos com o mapa do próprio jogo no navegador do PS5, além de funcionar por toque (celular) e mouse/teclado (PC).
